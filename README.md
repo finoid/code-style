@@ -29,48 +29,50 @@ formatting across projects.
 
 #### Add Checkstyle to Build
 
-To enforce code style during build, add the following configuration:
+To enforce code style during build, add the following configuration (Checkstyle 11+ requires Java 21):
 
 ```xml
 <properties>
-    <finoid-code-style>0.10.0</finoid-code-style>
-    <checkstyle.version>10.24.0</checkstyle.version>
+    <finoid-code-style.version>0.12.0</finoid-code-style.version>
+    <checkstyle.version>14.1.0</checkstyle.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
 </properties>
 
 <build>
-    <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-checkstyle-plugin</artifactId>
-        <version>${maven-checkstyle-plugin.version}</version>
-        <dependencies>
-            <dependency>
-                <groupId>io.github.finoid</groupId>
-                <artifactId>code-style</artifactId>
-                <version>${finoid-code-style.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.puppycrawl.tools</groupId>
-                <artifactId>checkstyle</artifactId>
-                <version>${checkstyle.version}</version>
-        </dependency>
-        </dependencies>
-        <configuration>
-            <configLocation>checkstyle.xml</configLocation>
-            <violationSeverity>warning</violationSeverity>
-            <logViolationsToConsole>true</logViolationsToConsole>
-            <sourceDirectories>
-                <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
-                <sourceDirectory>${project.build.testSourceDirectory}</sourceDirectory>
-            </sourceDirectories>
-        </configuration>
-        <executions>
-            <execution>
-                <goals>
-                    <goal>check</goal>
-                </goals>
-            </execution>
-        </executions>
-    </plugin>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-checkstyle-plugin</artifactId>
+            <version>${maven-checkstyle-plugin.version}</version>
+            <dependencies>
+                <dependency>
+                    <groupId>io.github.finoid</groupId>
+                    <artifactId>code-style</artifactId>
+                    <version>${finoid-code-style.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>com.puppycrawl.tools</groupId>
+                    <artifactId>checkstyle</artifactId>
+                    <version>${checkstyle.version}</version>
+                </dependency>
+            </dependencies>
+            <configuration>
+                <configLocation>checkstyle.xml</configLocation>
+                <violationSeverity>warning</violationSeverity>
+                <logViolationsToConsole>true</logViolationsToConsole>
+                <sourceDirectories>
+                    <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
+                    <sourceDirectory>${project.build.testSourceDirectory}</sourceDirectory>
+                </sourceDirectories>
+            </configuration>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>check</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
 </build>
 ```

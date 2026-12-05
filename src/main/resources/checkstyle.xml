@@ -36,7 +36,7 @@
     <module name="LineLength">
         <property name="fileExtensions" value="java"/>
         <property name="max" value="160"/>
-        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
+        <property name="ignorePattern" value="^package.*|^import.*|href|http://|https://|ftp://"/>
     </module>
 
     <module name="TreeWalker">
@@ -176,7 +176,7 @@
                      value="Type name ''{0}'' must match pattern ''{1}''."/>
         </module>
         <module name="MemberName">
-            <property name="format" value="^[a-z][a-z0-9][a-zA-Z0-9]*$"/>
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]*)?$"/>
             <message key="name.invalidPattern"
                      value="Member name ''{0}'' must match pattern ''{1}''."/>
         </module>
@@ -206,7 +206,7 @@
                      value="Pattern variable name ''{0}'' must match pattern ''{1}''."/>
         </module>
         <module name="ClassTypeParameterName">
-            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*$)"/>
+            <property name="format" value="^[A-Z][0-9]?$|^[A-Z][a-zA-Z0-9]*T$"/>
             <message key="name.invalidPattern"
                      value="Class type name ''{0}'' must match pattern ''{1}''."/>
         </module>
@@ -216,17 +216,17 @@
                      value="Record component name ''{0}'' must match pattern ''{1}''."/>
         </module>
         <module name="RecordTypeParameterName">
-            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+            <property name="format" value="^[A-Z][0-9]?$|^[A-Z][a-zA-Z0-9]*T$"/>
             <message key="name.invalidPattern"
                      value="Record type name ''{0}'' must match pattern ''{1}''."/>
         </module>
         <module name="MethodTypeParameterName">
-            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+            <property name="format" value="^[A-Z][0-9]?$|^[A-Z][a-zA-Z0-9]*T$"/>
             <message key="name.invalidPattern"
                      value="Method type name ''{0}'' must match pattern ''{1}''."/>
         </module>
         <module name="InterfaceTypeParameterName">
-            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+            <property name="format" value="^[A-Z][0-9]?$|^[A-Z][a-zA-Z0-9]*T$"/>
             <message key="name.invalidPattern"
                      value="Interface type name ''{0}'' must match pattern ''{1}''."/>
         </module>
@@ -247,7 +247,7 @@
             <property name="caseIndent" value="4"/>
             <property name="throwsIndent" value="4"/>
             <property name="lineWrappingIndentation" value="4"/>
-            <property name="arrayInitIndent" value="2"/>
+            <property name="arrayInitIndent" value="4"/>
         </module>
         <module name="NoWhitespaceBeforeCaseDefaultColon"/>
         <module name="OverloadMethodsDeclarationOrder"/>
@@ -276,7 +276,7 @@
             <property name="tokens"
                       value="BAND, BOR, BSR, BXOR, DIV, EQUAL, GE, GT, LAND, LE, LITERAL_INSTANCEOF, LOR,
                     LT, MINUS, MOD, NOT_EQUAL, PLUS, QUESTION, SL, SR, STAR, METHOD_REF,
-                    TYPE_EXTENSION_AND "/>
+                    TYPE_EXTENSION_AND, COLON"/>
         </module>
         <module name="AnnotationLocation">
             <property name="id" value="AnnotationLocationMostCases"/>
@@ -306,7 +306,7 @@
             <property name="accessModifiers" value="public"/>
             <property name="allowMissingParamTags" value="true"/>
             <property name="allowMissingReturnTag" value="true"/>
-            <property name="allowedAnnotations" value="Override, Test"/>
+            <property name="allowedAnnotations" value="Override"/>
             <property name="tokens" value="METHOD_DEF, CTOR_DEF, ANNOTATION_FIELD_DEF, COMPACT_CTOR_DEF"/>
         </module>
         <module name="MethodName">
@@ -316,7 +316,7 @@
         </module>
         <module name="SingleLineJavadoc"/>
         <module name="EmptyCatchBlock">
-            <property name="exceptionVariableName" value="expected"/>
+            <property name="exceptionVariableName" value="expected|ignored"/>
         </module>
         <module name="CommentsIndentation">
             <property name="tokens" value="SINGLE_LINE_COMMENT, BLOCK_COMMENT_BEGIN"/>
@@ -357,9 +357,12 @@
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="HideUtilityClassConstructor"/>
             <property name="query"
-                      value="//*[MODIFIERS//*[@text = 'UtilityClass' or @text='NoArgsConstructor' or @text = 'SpringBootApplication']]/descendant-or-self::node()"/>
+                      value="//*[MODIFIERS//*[@text = 'UtilityClass' or @text = 'SpringBootApplication']]/descendant-or-self::node()"/>
         </module>
-        <module name="IllegalType"/>
+        <module name="IllegalType">
+            <!-- only public API; concrete collection types are fine for locals and private members -->
+            <property name="memberModifiers" value="LITERAL_PUBLIC, LITERAL_PROTECTED"/>
+        </module>
         <module name="InnerTypeLast"/>
         <module name="MissingOverride"/>
         <module name="PackageDeclaration"/>
@@ -368,16 +371,16 @@
         <module name="UnusedImports"/>
         <module name="RegexpSinglelineJava">
             <property name="id" value="systemOutputCheck"/>
-            <property name="format" value="System\.(out|err).*|System\.exit\([0-9]{1,}\)"/>
+            <property name="format" value="System\.(out|err)\b|System\.exit\(|Runtime\.getRuntime\(\)\.(exit|halt)\("/>
             <property name="ignoreComments" value="true"/>
-            <property name="message" value="Using System.out, System.err or System.exit is forbidden."/>
+            <property name="message" value="Using System.out, System.err, System.exit or Runtime.exit/halt is forbidden."/>
         </module>
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="systemOutputCheck"/>
             <property name="files" value=".*[/\\]src[/\\]test[/\\].*\.java$"/>
         </module>
         <module name="RegexpSinglelineJava">
-            <property name="format" value="\.printStackTrace\(\)"/>
+            <property name="format" value="\.printStackTrace\("/>
             <property name="ignoreComments" value="true"/>
             <property name="message"
                       value="Using e.printStackTrace() is forbidden. Rethrow, log or handle the exception."/>
